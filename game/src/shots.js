@@ -45,7 +45,7 @@ export function stageShot(name, state, world, player, lights) {
       bedPreset('radish', 0, 0, 70), bedPreset('carrot', 0, 0, 70),
       emptyBed(65), emptyBed(55), emptyBed(65), emptyBed(60),
     ]);
-    player.pos.set(-1.7, 0, 3.6);
+    player.pos.set(-2.7, 0, 3.6);
     player.facing = 0.35;
     player.group.position.copy(player.pos);
     player.group.rotation.y = player.facing;
