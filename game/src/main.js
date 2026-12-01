@@ -271,6 +271,16 @@ document.getElementById('btn-basket').addEventListener('click', () => { startAud
 if (shotName) {
   stageShot(shotName, state, world, player, { scene, sun, hemi });
   state.phase = 'shot';
+  // Frame the shot: a lower camera so Moss's face (not just his hat) shows.
+  const shotCam = {
+    start: { elevation: 0.55, distance: 11.5 },
+    play: { elevation: 0.6, distance: 12 },
+    harvest: { elevation: 0.6, distance: 12 },
+    season: { elevation: 0.75, distance: 13 },
+  }[shotName] ?? { elevation: 0.7, distance: 12 };
+  rig.elevation = shotCam.elevation;
+  rig.distance = shotCam.distance;
+  rig.update();
   document.getElementById('btn-end-day').style.display = 'none';
 } else {
   showBanner('Welcome to Bloomvale!', 'Plant, water, harvest — reach 120 coins by Day 10.');

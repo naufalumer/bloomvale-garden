@@ -65,7 +65,7 @@ export function stageShot(name, state, world, player, lights) {
     state.rabbit = { bed: 0, timer: 20, nibbles: 0 };
     state.ladybug = { bed: 2, timer: 12 };
     player.pos.set(-1.5, 0, 3.2);
-    player.facing = Math.PI * 0.9;
+    player.facing = 0.3;
     player.group.position.copy(player.pos);
     player.group.rotation.y = player.facing;
     timeOfDay = 0.45;
@@ -88,7 +88,7 @@ export function stageShot(name, state, world, player, lights) {
     player.group.position.copy(player.pos);
     player.group.rotation.y = player.facing;
     timeOfDay = 0.35;
-    showToast('Pumpkin harvested! +20 coins', 60000);
+    showToast('Pumpkin harvested! +26 coins', 60000);
   } else if (name === 'season') {
     // Day 10 dusk: full garden, lantern glow, fireflies, goal nearly met.
     state.day = 10;

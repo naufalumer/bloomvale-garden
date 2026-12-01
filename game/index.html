@@ -46,7 +46,7 @@
   .cal-day b { font-size: 11px; }
   .cal-day.today { background: var(--accent); outline: 2px solid var(--green); }
   #calendar-bonus { margin-top: 7px; font-size: 11.5px; line-height: 1.35; color: var(--brown-soft); }
-  #hud-harvest { bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: 92vw; }
+  #hud-harvest { bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: 92vw; flex-wrap: wrap; justify-content: center; }
   #hud-harvest h2 { margin: 0; }
   #harvest-list { font-size: 13px; }
   .harvest-chip { display: inline-flex; align-items: center; gap: 4px; background: #fff; border-radius: 8px; padding: 2px 7px; margin-right: 4px; font-weight: 600; }
@@ -64,8 +64,8 @@
   #banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   .banner-title { font-size: 34px; font-weight: 900; color: #fff; text-shadow: 0 2px 12px rgba(93,58,32,0.65); }
   .banner-sub { font-size: 16px; font-weight: 700; color: #fff6e3; text-shadow: 0 1px 8px rgba(93,58,32,0.65); margin-top: 6px; }
-  #help { position: fixed; bottom: 12px; left: 12px; font-size: 11px; color: var(--brown-soft);
-    background: var(--cream); border-radius: 9px; padding: 6px 9px; z-index: 5; line-height: 1.5; }
+  #help { position: fixed; bottom: 12px; right: 12px; font-size: 11px; color: var(--brown-soft);
+    background: var(--cream); border-radius: 9px; padding: 6px 9px; z-index: 5; line-height: 1.5; max-width: 300px; text-align: right; }
   @media (max-width: 760px) {
     #hud-seeds { display: none; }
     #hud-calendar { width: 170px; }

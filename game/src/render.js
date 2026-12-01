@@ -58,15 +58,16 @@ export function createCameraRig() {
   return rig;
 }
 
-/** Shift the light for a time of day: 0 = morning, 0.5 = midday, 1 = dusk. */
+/** Shift the light for a time of day: 0 = morning, 0.5 = midday, 1 = dusk.
+ *  The sky stays blue until late in the day — only the last stretch warms. */
 export function setTimeOfDay(sun, hemi, scene, t) {
-  // Sun sinks and warms as the day ends; the sky follows.
-  const warm = new THREE.Color(0xfff2d0).lerp(new THREE.Color(0xff9a4d), t * 0.85);
+  const w = Math.max(0, (t - 0.6) / 0.4); // 0 until late afternoon, 1 at dusk
+  const warm = new THREE.Color(0xfff2d0).lerp(new THREE.Color(0xff9a4d), w * 0.85);
   sun.color.copy(warm);
   sun.intensity = 2.4 - t * 1.1;
   sun.position.set(7 - t * 9, 11 - t * 7.5, 5);
   hemi.intensity = 0.85 - t * 0.35;
-  const sky = new THREE.Color(0xbfe8ff).lerp(new THREE.Color(0xffb27a), t * 0.8);
+  const sky = new THREE.Color(0xbfe8ff).lerp(new THREE.Color(0xffb27a), w * 0.8);
   scene.background = sky;
   scene.fog.color.copy(sky);
 }
